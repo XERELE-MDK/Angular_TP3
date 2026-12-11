@@ -1,0 +1,26 @@
+@if (results(); as rows) {
+  <table>
+    <thead>
+      <tr>
+        <th>Année</th>
+        <th>Valeur du placement</th>
+        <th>Intérêts (année)</th>
+        <th>Intérêts cumulés</th>
+        <th>Capital investi</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.year) {
+        <tr>
+          <td>{{ row.year }}</td>
+          <td>{{ row.valueEndOfYear }}</td>
+          <td>{{ row.interest }}</td>
+          <td>{{ row.totalInterest }}</td>
+          <td>{{ row.totalAmountInvested }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p class="center">Saisissez vos paramètres puis cliquez sur « Calculer ».</p>
+}
