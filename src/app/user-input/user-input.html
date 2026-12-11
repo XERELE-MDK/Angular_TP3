@@ -29,7 +29,11 @@
       <input id="duration" name="duration" type="number" [(ngModel)]="duration" />
     </p>
   </div>
+  @if (!isValid()) {
+    <p class="error">La durée doit être comprise entre 1 et 50 ans et les montants positifs.</p>
+  }
   <p class="actions">
-    <button type="submit">Calculer</button>
+    <button type="button" class="secondary" (click)="onReset()">Réinitialiser</button>
+    <button type="submit" [disabled]="!isValid()">Calculer</button>
   </p>
 </form>

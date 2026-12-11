@@ -31,4 +31,8 @@ export class InvestmentService {
 
     this.resultsData.set(annualData);
   }
+
+  reset() {
+    this.resultsData.set(undefined);
+  }
 }
