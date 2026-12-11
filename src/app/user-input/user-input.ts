@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { InvestmentInputData } from '../investment.model';
 
 @Component({
   selector: 'app-user-input',
@@ -13,12 +14,14 @@ export class UserInput {
   expectedReturn = signal(5);
   duration = signal(10);
 
+  calculate = output<InvestmentInputData>();
+
   onSubmit() {
-    console.log(
-      this.initialInvestment(),
-      this.annualInvestment(),
-      this.expectedReturn(),
-      this.duration(),
-    );
+    this.calculate.emit({
+      initialInvestment: this.initialInvestment(),
+      annualInvestment: this.annualInvestment(),
+      expectedReturn: this.expectedReturn(),
+      duration: this.duration(),
+    });
   }
 }
