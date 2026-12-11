@@ -1,6 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { InvestmentResultData } from '../investment.model';
+import { InvestmentService } from '../investment.service';
 
 @Component({
   selector: 'app-investment-results',
@@ -9,5 +9,6 @@ import { InvestmentResultData } from '../investment.model';
   styleUrl: './investment-results.css',
 })
 export class InvestmentResults {
-  results = input<InvestmentResultData[]>();
+  private investmentService = inject(InvestmentService);
+  results = this.investmentService.results;
 }
