@@ -1,59 +1,59 @@
-# InvestCalc
+# Investment calculator — Angular TP 03
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+This is Angular lab 03 (TP 03): a savings simulator for a microfinance agency. The user enters an
+initial investment, an annual contribution, an expected return (%) and a duration (years), and gets
+a year-by-year table of the investment value, the interest earned and the amount invested. Amounts
+are shown in Mauritanian ouguiya (MRU).
 
-## Development server
+## What the lab covers
 
-To start a local development server, run:
+- Splitting a mockup into components: `Header`, `UserInput`, `InvestmentResults`
+- A template-driven form with `FormsModule`, `[(ngModel)]` bound to signals, and `(ngSubmit)`
+- Typed data with the `InvestmentInputData` and `InvestmentResultData` interfaces
+- Child-to-parent and parent-to-child communication with a typed `output()` and `input()`
+- Conditional and tabular display with `@if … as` / `@else` and `@for … track`
+- The `currency` pipe (currency code, display, number of decimals)
+- Refactoring the shared state into a `@Service()` that exposes a read-only signal
+- Simple validation with `computed()` and `[disabled]`, plus a reset button
 
-```bash
-ng serve
+The app was built in two steps, with one commit per exercise: first `App` relays the data
+(`output()` → parent → `input()`), then the calculation and the results move into
+`InvestmentService`.
+
+## Project structure
+
+```
+src/app
+├── app.ts / app.html               root component App (layout only)
+├── investment.model.ts             InvestmentInputData, InvestmentResultData
+├── investment.service.ts           shared state: calculate(), reset(), read-only results
+├── header/                         Header (logo and title)
+├── user-input/                     UserInput (form, validation, reset)
+└── investment-results/             InvestmentResults (results table in MRU)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The answers to the lab questions are in [REPONSES.md](REPONSES.md) (in French).
 
-## Code scaffolding
+## Getting started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requirements: Node.js LTS and the Angular CLI 22.
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+Then open `http://localhost:4200/`.
 
-To build the project run:
+To build for production:
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The output goes to `dist/invest-calc/browser/`.
 
-## Running unit tests
+## Notes
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`public/investment-calculator-logo.png` is a placeholder. Replace it with the logo from the lab
+resources.
