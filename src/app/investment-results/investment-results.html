@@ -13,10 +13,10 @@
       @for (row of rows; track row.year) {
         <tr>
           <td>{{ row.year }}</td>
-          <td>{{ row.valueEndOfYear }}</td>
-          <td>{{ row.interest }}</td>
-          <td>{{ row.totalInterest }}</td>
-          <td>{{ row.totalAmountInvested }}</td>
+          <td>{{ row.valueEndOfYear | currency: 'MRU' : 'symbol' : '1.0-0' }}</td>
+          <td>{{ row.interest | currency: 'MRU' : 'symbol' : '1.0-0' }}</td>
+          <td>{{ row.totalInterest | currency: 'MRU' : 'symbol' : '1.0-0' }}</td>
+          <td>{{ row.totalAmountInvested | currency: 'MRU' : 'symbol' : '1.0-0' }}</td>
         </tr>
       }
     </tbody>
